@@ -27,6 +27,11 @@ import com.example.hackblock.R
 import com.example.hackblock.data.DefaultDataRepository
 import com.example.hackblock.ui.theme.HackblockTheme
 
+
+
+
+
+
 @Composable
 fun MainScreen(
   onItemClick: (NavKey) -> Unit,
@@ -77,9 +82,15 @@ internal fun MainScreen(data: List<String>, modifier: Modifier = Modifier) {
       data.forEach { Greeting(it) }
       Button(
         modifier = Modifier.padding(24.dp, 24.dp),
-        onClick = { /* Button clicked */ }
+        onClick = {}
       ) {
         Text("OK")
+      }
+      Button(
+        modifier = Modifier.padding(52.dp, 0.dp),
+        onClick = { /* Button clicked */ }
+      ) {
+        Text("second button")
       }
 
       // TODO: Extend app UI with more Jetpack Compose UI elements here
@@ -91,11 +102,13 @@ internal fun MainScreen(data: List<String>, modifier: Modifier = Modifier) {
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
   Text(
-    text = "Hello $name !",
+    text = "Hello world",
     modifier = modifier.padding(16.dp, 16.dp),
     style = MaterialTheme.typography.bodyLarge
   )
 }
+
+
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
